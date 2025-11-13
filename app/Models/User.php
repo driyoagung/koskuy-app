@@ -31,6 +31,46 @@ class User extends Authenticatable
         'is_verified' => 'boolean',
     ];
 
+    // Accessor untuk format nomor WhatsApp
+    public function getWhatsappPhoneAttribute()
+    {
+        if (!$this->phone) {
+            return null;
+        }
+
+        // Hapus semua karakter non-digit
+        $cleanPhone = preg_replace('/[^0-9]/', '', $this->phone);
+
+        // Jika diawali dengan 0, ganti dengan 62 (kode Indonesia)
+        if (substr($cleanPhone, 0, 1) === '0') {
+            $cleanPhone = '62' . substr($cleanPhone, 1);
+        }
+
+        return $cleanPhone;
+    }
+
+    // Accessor untuk format display nomor
+    public function getFormattedPhoneAttribute()
+    {
+        if (!$this->phone) {
+            return null;
+        }
+
+        $cleanPhone = preg_replace('/[^0-9]/', '', $this->phone);
+
+        // Format: 0812-3456-7890
+        if (strlen($cleanPhone) === 12) {
+            return substr($cleanPhone, 0, 4) . '-' . substr($cleanPhone, 4, 4) . '-' . substr($cleanPhone, 8);
+        }
+
+        // Format: +62 812-3456-7890
+        if (strlen($cleanPhone) === 13) {
+            return '+62 ' . substr($cleanPhone, 2, 3) . '-' . substr($cleanPhone, 5, 4) . '-' . substr($cleanPhone, 9);
+        }
+
+        return $this->phone;
+    }
+
     // Relationships
     public function profile()
     {

@@ -92,7 +92,7 @@
                     <h3 class="text-lg font-bold text-gray-900 mb-4">Informasi Pembayaran</h3>
                     <div class="space-y-4">
                         @foreach ($booking->payments as $payment)
-                            <div class="p-4 bg-gray-50 rounded-lg">
+                            <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-sm font-semibold text-gray-700 mb-2">Metode
@@ -124,6 +124,11 @@
                                         <p class="text-gray-900">Rp {{ number_format($payment->amount, 0, ',', '.') }}</p>
                                     </div>
                                     <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Kode
+                                            Pembayaran</label>
+                                        <p class="text-gray-900 font-mono">{{ $payment->payment_code ?? '-' }}</p>
+                                    </div>
+                                    <div class="md:col-span-2">
                                         <label class="block text-sm font-semibold text-gray-700 mb-2">Tanggal Bayar</label>
                                         <p class="text-gray-900">
                                             {{ $payment->paid_at ? $payment->paid_at->format('d F Y H:i') : '-' }}</p>
@@ -178,14 +183,14 @@
                 </div>
             </div>
 
-            <!-- Actions -->
+            <!-- Update Status Booking -->
             <div class="bg-white rounded-2xl p-6 border border-gray-100">
-                <h4 class="font-semibold text-gray-900 mb-4">Update Status</h4>
+                <h4 class="font-semibold text-gray-900 mb-4">Update Status Booking</h4>
                 <form method="POST" action="{{ route('admin.bookings.update-status', $booking) }}" class="space-y-3">
                     @csrf
                     @method('PUT')
                     <select name="status"
-                        class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-400">
+                        class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent bg-gray-50 text-gray-900">
                         <option value="pending" {{ $booking->status == 'pending' ? 'selected' : '' }}>Pending</option>
                         <option value="confirmed" {{ $booking->status == 'confirmed' ? 'selected' : '' }}>Confirmed
                         </option>
@@ -197,11 +202,73 @@
                         </option>
                     </select>
                     <button type="submit"
-                        class="w-full bg-lime-400 text-gray-900 py-2 rounded-lg font-semibold hover:bg-lime-500 transition">
+                        class="w-full bg-lime-400 text-gray-900 py-2.5 rounded-lg font-semibold hover:bg-lime-500 transition shadow-sm">
                         Update Status
                     </button>
                 </form>
             </div>
+
+            <!-- Update Payment -->
+            @if ($booking->payments->count() > 0)
+                @foreach ($booking->payments as $payment)
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100">
+                        <h4 class="font-semibold text-gray-900 mb-4">Update Pembayaran</h4>
+                        <form method="POST" action="{{ route('admin.payments.update', $payment) }}" class="space-y-3">
+                            @csrf
+                            @method('PUT')
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Metode Pembayaran</label>
+                                <select name="payment_method" required
+                                    class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent bg-gray-50 text-gray-900">
+                                    <option value="bank_transfer"
+                                        {{ $payment->payment_method == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer
+                                    </option>
+                                    <option value="e_wallet"
+                                        {{ $payment->payment_method == 'e_wallet' ? 'selected' : '' }}>E-Wallet</option>
+                                    <option value="credit_card"
+                                        {{ $payment->payment_method == 'credit_card' ? 'selected' : '' }}>Credit Card
+                                    </option>
+                                    <option value="cash" {{ $payment->payment_method == 'cash' ? 'selected' : '' }}>Cash
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Status Pembayaran</label>
+                                <select name="status" required
+                                    class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent bg-gray-50 text-gray-900">
+                                    <option value="pending" {{ $payment->status == 'pending' ? 'selected' : '' }}>Pending
+                                    </option>
+                                    <option value="success" {{ $payment->status == 'success' ? 'selected' : '' }}>Success
+                                    </option>
+                                    <option value="failed" {{ $payment->status == 'failed' ? 'selected' : '' }}>Failed
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Amount</label>
+                                <input type="number" name="amount" value="{{ $payment->amount }}" required
+                                    class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent bg-gray-50 text-gray-900"
+                                    placeholder="Masukkan jumlah">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Kode Pembayaran</label>
+                                <input type="text" name="payment_code" value="{{ $payment->payment_code }}"
+                                    class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent bg-gray-50 text-gray-900"
+                                    placeholder="Opsional">
+                            </div>
+
+                            <button type="submit"
+                                class="w-full bg-lime-400 text-gray-900 py-2.5 rounded-lg font-semibold hover:bg-lime-500 transition shadow-sm">
+                                Update Payment
+                            </button>
+                        </form>
+                    </div>
+                @endforeach
+            @endif
         </div>
     </div>
 @endsection

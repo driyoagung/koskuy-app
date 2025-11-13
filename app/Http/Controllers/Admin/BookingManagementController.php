@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\Payment;
 use Illuminate\Http\Request;
 
 class BookingManagementController extends Controller
@@ -43,5 +44,33 @@ class BookingManagementController extends Controller
         $booking->update(['status' => $request->status]);
 
         return redirect()->back()->with('success', 'Booking status updated successfully.');
+    }
+
+    public function updatePayment(Payment $payment, Request $request)
+    {
+        $request->validate([
+            'payment_method' => 'required|string',
+            'amount' => 'required|numeric|min:0',
+            'status' => 'required|in:pending,success,failed',
+            'payment_code' => 'nullable|string',
+        ]);
+
+        $data = [
+            'payment_method' => $request->payment_method,
+            'amount' => $request->amount,
+            'status' => $request->status,
+            'payment_code' => $request->payment_code,
+        ];
+
+        // Set paid_at timestamp jika status success
+        if ($request->status === 'success' && !$payment->paid_at) {
+            $data['paid_at'] = now();
+        } elseif ($request->status !== 'success') {
+            $data['paid_at'] = null;
+        }
+
+        $payment->update($data);
+
+        return redirect()->back()->with('success', 'Payment information updated successfully.');
     }
 }

@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
+    // Di method index DashboardController
     public function index()
     {
         $tenantId = auth()->id();
@@ -31,6 +32,11 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('tenant.dashboard.index', compact('stats', 'currentBooking', 'recentBookings'));
+        // Data untuk navbar
+        $pendingBookingsCount = Booking::where('tenant_id', $tenantId)
+            ->where('status', 'pending')
+            ->count();
+
+        return view('tenant.dashboard.index', compact('stats', 'currentBooking', 'recentBookings', 'pendingBookingsCount'));
     }
 }

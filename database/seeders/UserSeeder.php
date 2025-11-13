@@ -80,7 +80,7 @@ class UserSeeder extends Seeder
         // Tenants
         $tenants = [
             [
-                'email' => 'andini@KosKuy.com',
+                'email' => 'penyewa@gmail.com',
                 'full_name' => 'Andini Sari',
                 'phone' => '081234567894',
             ],
@@ -110,7 +110,7 @@ class UserSeeder extends Seeder
             $tenant = User::create([
                 'role' => 'tenant',
                 'email' => $tenantData['email'],
-                'password' => Hash::make('password'),
+                'password' => Hash::make('penyewa123'),
                 'full_name' => $tenantData['full_name'],
                 'phone' => $tenantData['phone'],
                 'avatar_url' => 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&h=150&fit=crop&crop=face',

@@ -326,7 +326,7 @@
                     class="bg-lime-400 text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-lime-500 transition text-lg">
                     Hubungi Kami
                 </a>
-                <a href="https://wa.me/6281234567890" target="_blank"
+                <a href="https://sli/6281234567890" target="_blank"
                     class="border-2 border-gray-900 text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-900 hover:text-white transition text-lg">
                     Chat WhatsApp
                 </a>

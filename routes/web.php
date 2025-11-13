@@ -87,6 +87,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/bookings', [BookingManagementController::class, 'index'])->name('bookings.index');
     Route::get('/bookings/{booking}', [BookingManagementController::class, 'show'])->name('bookings.show');
     Route::put('/bookings/{booking}/status', [BookingManagementController::class, 'updateStatus'])->name('bookings.update-status');
+    Route::put('/payments/{payment}/update', [BookingManagementController::class, 'updatePayment'])->name('payments.update');
 
     // Commission Management
     Route::get('/commissions', [CommissionController::class, 'index'])->name('commissions.index');
